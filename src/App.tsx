@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from './data/blogs';
+import { PRICES, ANCHOR_DATE, formatEurDecimal, formatAnchorPrice } from './data/prices';
 import { Menu, X, Puzzle, Coffee, HeartHandshake, ArrowRight, Instagram, Facebook, Mail, MapPin, Phone, Quote, ChevronLeft, ChevronRight, Moon, Sun, Calculator, Check, Sparkles, HelpCircle, Gift, BookOpen, Clock, Download } from 'lucide-react';
 
 // Brand colors and layout alignment constants
@@ -189,40 +190,48 @@ export default function App() {
     }
   }, [isDarkMode]);
 
-  // Calculate pricing nicely
+  // Helper for selected birthday tier price & basePrice from single source of truth
+  const getBirthdayTierInfo = (count: number) => {
+    if (count <= 10) return { price: PRICES.birthday10.price, basePrice: PRICES.birthday10.basePrice };
+    if (count <= 15) return { price: PRICES.birthday15.price, basePrice: PRICES.birthday15.basePrice };
+    if (count <= 20) return { price: PRICES.birthday20.price, basePrice: PRICES.birthday20.basePrice };
+    if (count <= 25) return { price: PRICES.birthday25.price, basePrice: PRICES.birthday25.basePrice };
+    const extra = count - 25;
+    return {
+      price: PRICES.birthday25.price + extra * PRICES.birthdayExtraChild.price,
+      basePrice: PRICES.birthday25.basePrice + extra * PRICES.birthdayExtraChild.basePrice,
+    };
+  };
+
+  // Calculate pricing nicely (all values sourced from src/data/prices.ts)
   const calculateTotal = () => {
     if (calcService === 'rođendani') {
-      let base = 170;
-      if (birthdayChildren <= 10) base = 170;
-      else if (birthdayChildren <= 15) base = 220;
-      else if (birthdayChildren <= 20) base = 250;
-      else if (birthdayChildren <= 25) base = 280;
-      else base = 280 + (birthdayChildren - 25) * 12;
+      let base = getBirthdayTierInfo(birthdayChildren).price;
       
-      if (addonFacepaint) base += birthdayChildren * 5;
-      if (addonPhotography) base += 80;
-      if (addonPinjata) base += 40;
-      if (addonPolaroid) base += 30;
+      if (addonFacepaint) base += birthdayChildren * PRICES.addonFacepaint.price;
+      if (addonPhotography) base += PRICES.addonPhotography.price;
+      if (addonPinjata) base += PRICES.addonPinjata.price;
+      if (addonPolaroid) base += PRICES.addonPolaroid.price;
       return base;
     } else if (calcService === 'slobodna_igra') {
       if (playChildren === 1) {
-        if (playHours === 1) return 7;
-        if (playHours === 2) return 13;
-        if (playHours === 3) return 19;
+        if (playHours === 1) return PRICES.freeplay1c1h.price;
+        if (playHours === 2) return PRICES.freeplay1c2h.price;
+        if (playHours === 3) return PRICES.freeplay1c3h.price;
       } else if (playChildren === 2) {
-        if (playHours === 1) return 13;
-        if (playHours === 2) return 24;
-        if (playHours === 3) return 35;
+        if (playHours === 1) return PRICES.freeplay2c1h.price;
+        if (playHours === 2) return PRICES.freeplay2c2h.price;
+        if (playHours === 3) return PRICES.freeplay2c3h.price;
       }
-      return 7;
+      return PRICES.freeplay1c1h.price;
     } else if (calcService === 'radionice') {
       if (workshopProgram === 'ilse') {
-        return workshopPackage === 'single' ? 25 : 90;
+        return workshopPackage === 'single' ? PRICES.workshopIlseSingle.price : PRICES.workshopIlseMonthly.price;
       } else {
-        return workshopPackage === 'single' ? 20 : 70;
+        return workshopPackage === 'single' ? PRICES.workshopLuizeSingle.price : PRICES.workshopLuizeMonthly.price;
       }
     }
-    return 25;
+    return PRICES.workshopIlseSingle.price;
   };
 
   return (
@@ -617,7 +626,10 @@ export default function App() {
                   </div>
                   <div className="pt-6 border-t border-white/20 mt-4">
                     <div className="text-2xs uppercase tracking-wide text-edu-cream/80 mb-1">Početna cijena</div>
-                    <div className="text-2xl font-black mb-6">€170 / do 10 djece</div>
+                    <div className="text-2xl font-black mb-1">€{PRICES.birthday10.price} / do 10 djece</div>
+                    <span className="anchor-price block text-xs text-edu-cream/75 font-normal mb-5">
+                      {formatAnchorPrice(PRICES.birthday10.basePrice)}
+                    </span>
                     <a href="#calculator" className="block text-center bg-white text-edu-terracotta hover:bg-edu-cream font-bold py-3.5 px-6 rounded-full text-sm transition-all shadow-md mb-3">
                       Izračunaj / Rezerviraj
                     </a>
@@ -641,7 +653,7 @@ export default function App() {
                       Slobodna igra (uz roditelje ili pod nadzorom)
                     </p>
                     <ul className="space-y-3 mb-8 text-sm text-edu-cream/90 font-light">
-                      <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> 1 sat: 7 € · 2 sata: 13 € · 3 sata: 19 €</li>
+                      <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> 1 sat: {PRICES.freeplay1c1h.price} € · 2 sata: {PRICES.freeplay1c2h.price} € · 3 sata: {PRICES.freeplay1c3h.price} €</li>
                       <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> Mini play city za role-play</li>
                       <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> Umirujući šator za smirenje</li>
                       <li className="flex items-start"><Check size={14} className="text-edu-cream mr-2 shrink-0 mt-1" /> <span>kutak kreativne igre uključuje glazbeni dio i umjetnički dio</span></li>
@@ -649,7 +661,10 @@ export default function App() {
                   </div>
                   <div className="pt-6 border-t border-white/20 mt-4">
                     <div className="text-2xs uppercase tracking-wide text-edu-cream/80 mb-1">Satnica s popustima</div>
-                    <div className="text-2xl font-black mb-6">1h: €7 · 2h: €13 · 3h: €19</div>
+                    <div className="text-2xl font-black mb-1">1h: €{PRICES.freeplay1c1h.price} · 2h: €{PRICES.freeplay1c2h.price} · 3h: €{PRICES.freeplay1c3h.price}</div>
+                    <span className="anchor-price block text-xs text-edu-cream/75 font-normal mb-5">
+                      Cijena na {ANCHOR_DATE}: 1h: {formatEurDecimal(PRICES.freeplay1c1h.basePrice)} · 2h: {formatEurDecimal(PRICES.freeplay1c2h.basePrice)} · 3h: {formatEurDecimal(PRICES.freeplay1c3h.basePrice)}
+                    </span>
                     <a href="#calculator" className="block text-center bg-white text-edu-blue font-bold py-3.5 px-6 rounded-full text-sm transition-all hover:bg-edu-cream shadow-md">
                       Isprobaj odmah
                     </a>
@@ -667,14 +682,29 @@ export default function App() {
                       Stručno vođeni programi u malim grupama: radionice emocija i socijalnih vještina te senzomotoričke radionice.
                     </p>
                     <ul className="space-y-3 mb-8 text-sm text-edu-charcoal/90 font-light">
-                      <li className="flex items-center"><Check size={14} className="text-edu-charcoal mr-2 shrink-0" /> Radionice s Ilse Bošković Duić (od 25 €)</li>
-                      <li className="flex items-center"><Check size={14} className="text-edu-charcoal mr-2 shrink-0" /> Senzomotorika s Luize (od 20 €)</li>
+                      <li className="flex items-start">
+                        <Check size={14} className="text-edu-charcoal mr-2 shrink-0 mt-1" />
+                        <span>
+                          Radionice s Ilse Bošković Duić (od {PRICES.workshopIlseSingle.price} €)
+                          <span className="anchor-price block text-2xs opacity-75">{formatAnchorPrice(PRICES.workshopIlseSingle.basePrice)}</span>
+                        </span>
+                      </li>
+                      <li className="flex items-start">
+                        <Check size={14} className="text-edu-charcoal mr-2 shrink-0 mt-1" />
+                        <span>
+                          Senzomotorika s Luize (od {PRICES.workshopLuizeSingle.price} €)
+                          <span className="anchor-price block text-2xs opacity-75">{formatAnchorPrice(PRICES.workshopLuizeSingle.basePrice)}</span>
+                        </span>
+                      </li>
                       <li className="flex items-center"><Check size={14} className="text-edu-charcoal mr-2 shrink-0" /> Rad u malim grupama i individualni pristup</li>
                     </ul>
                   </div>
                   <div className="pt-6 border-t border-edu-charcoal/20 mt-4">
                     <div className="text-2xs uppercase tracking-wide text-edu-charcoal/70 mb-1">Cijena programa</div>
-                    <div className="text-2xl font-black mb-6">od €20 / radionica</div>
+                    <div className="text-2xl font-black mb-1">od €{PRICES.workshopLuizeSingle.price} / radionica</div>
+                    <span className="anchor-price block text-xs text-edu-charcoal/75 font-normal mb-5">
+                      Cijena na {ANCHOR_DATE}: od {formatEurDecimal(PRICES.workshopLuizeSingle.basePrice)}
+                    </span>
                     <a href="#calculator" className="block w-full text-center bg-edu-charcoal hover:bg-edu-charcoal/90 text-edu-cream font-bold py-3.5 px-6 rounded-full text-sm transition-all shadow-md">
                       Pogledaj opcije i cjenik
                     </a>
@@ -755,17 +785,26 @@ export default function App() {
                           onChange={(e) => setBirthdayChildren(parseInt(e.target.value))}
                           className="w-full px-4 py-2.5 rounded-xl border border-nordic-border bg-nordic-bg text-sm text-nordic-text focus:outline-none focus:ring-1 focus:ring-edu-gold font-medium"
                         >
-                          <option value={10}>Do 10 djece (€170)</option>
-                          <option value={15}>Do 15 djece (€220)</option>
-                          <option value={20}>Do 20 djece (€250)</option>
-                          <option value={25}>Do 25 djece (€280)</option>
-                          <option value={26}>26 djece (€292)</option>
-                          <option value={27}>27 djece (€304)</option>
-                          <option value={28}>28 djece (€316)</option>
-                          <option value={29}>29 djece (€328)</option>
-                          <option value={30}>30 djece (€340)</option>
+                          <option value={10}>Do 10 djece (€{PRICES.birthday10.price} · {formatAnchorPrice(PRICES.birthday10.basePrice)})</option>
+                          <option value={15}>Do 15 djece (€{PRICES.birthday15.price} · {formatAnchorPrice(PRICES.birthday15.basePrice)})</option>
+                          <option value={20}>Do 20 djece (€{PRICES.birthday20.price} · {formatAnchorPrice(PRICES.birthday20.basePrice)})</option>
+                          <option value={25}>Do 25 djece (€{PRICES.birthday25.price} · {formatAnchorPrice(PRICES.birthday25.basePrice)})</option>
+                          {[26, 27, 28, 29, 30].map((count) => {
+                            const tier = getBirthdayTierInfo(count);
+                            return (
+                              <option key={count} value={count}>
+                                {count} djece (€{tier.price} · {formatAnchorPrice(tier.basePrice)})
+                              </option>
+                            );
+                          })}
                         </select>
-                        <p className="text-3xs text-nordic-text mt-2 font-light">Dodatno dijete iznad 25 djece naplaćuje se 12 eur.</p>
+                        <span className="anchor-price block text-[0.78em] opacity-75 text-nordic-text mt-1.5">
+                          Odabrani paket – {formatAnchorPrice(getBirthdayTierInfo(birthdayChildren).basePrice)}
+                        </span>
+                        <p className="text-3xs text-nordic-text mt-1 font-light">
+                          Dodatno dijete iznad 25 djece naplaćuje se {PRICES.birthdayExtraChild.price} €{' '}
+                          <span className="anchor-price opacity-75">({formatAnchorPrice(PRICES.birthdayExtraChild.basePrice)})</span>.
+                        </p>
                       </div>
 
                       {/* Add-ons list */}
@@ -785,10 +824,15 @@ export default function App() {
                             <div className="text-xs flex-1">
                               <div className="flex justify-between items-baseline flex-wrap gap-1">
                                 <span className="font-semibold text-nordic-heading">Face painting s Hanom Peranić Kolić</span>
-                                <span className="font-bold text-edu-gold">5 € po djetetu</span>
+                                <span className="text-right">
+                                  <span className="font-bold text-edu-gold">{PRICES.addonFacepaint.price} € po djetetu</span>
+                                  <span className="anchor-price block text-[0.8em] opacity-75 font-normal text-nordic-text">
+                                    {formatAnchorPrice(PRICES.addonFacepaint.basePrice)} / dijete
+                                  </span>
+                                </span>
                               </div>
                               <span className="text-nordic-text/75 font-light text-2xs block mt-0.5">
-                                Profesionalno oslikavanje lica{addonFacepaint ? ` (${birthdayChildren} djece = +${birthdayChildren * 5} €)` : ''}
+                                Profesionalno oslikavanje lica{addonFacepaint ? ` (${birthdayChildren} djece = +${birthdayChildren * PRICES.addonFacepaint.price} €)` : ''}
                               </span>
                             </div>
                           </label>
@@ -804,7 +848,12 @@ export default function App() {
                             <div className="text-xs flex-1">
                               <div className="flex justify-between items-baseline flex-wrap gap-1">
                                 <span className="font-semibold text-nordic-heading">Fotografiranje proslave s Elison Benčić</span>
-                                <span className="font-bold text-edu-gold">+80 €</span>
+                                <span className="text-right">
+                                  <span className="font-bold text-edu-gold">+{PRICES.addonPhotography.price} €</span>
+                                  <span className="anchor-price block text-[0.8em] opacity-75 font-normal text-nordic-text">
+                                    {formatAnchorPrice(PRICES.addonPhotography.basePrice)}
+                                  </span>
+                                </span>
                               </div>
                               <span className="text-nordic-text/75 font-light text-2xs block mt-0.5">
                                 1 sat profesionalnog fotografiranja proslave
@@ -823,7 +872,12 @@ export default function App() {
                             <div className="text-xs flex-1">
                               <div className="flex justify-between items-baseline flex-wrap gap-1">
                                 <span className="font-semibold text-nordic-heading">Pinjata</span>
-                                <span className="font-bold text-edu-gold">+40 €</span>
+                                <span className="text-right">
+                                  <span className="font-bold text-edu-gold">+{PRICES.addonPinjata.price} €</span>
+                                  <span className="anchor-price block text-[0.8em] opacity-75 font-normal text-nordic-text">
+                                    {formatAnchorPrice(PRICES.addonPinjata.basePrice)}
+                                  </span>
+                                </span>
                               </div>
                               <span className="text-nordic-text/75 font-light text-2xs block mt-0.5">
                                 Tematska pinjata s punjenjem za zabavno razbijanje
@@ -842,7 +896,12 @@ export default function App() {
                             <div className="text-xs flex-1">
                               <div className="flex justify-between items-baseline flex-wrap gap-1">
                                 <span className="font-semibold text-nordic-heading">Polaroid slike i album</span>
-                                <span className="font-bold text-edu-gold">+30 €</span>
+                                <span className="text-right">
+                                  <span className="font-bold text-edu-gold">+{PRICES.addonPolaroid.price} €</span>
+                                  <span className="anchor-price block text-[0.8em] opacity-75 font-normal text-nordic-text">
+                                    {formatAnchorPrice(PRICES.addonPolaroid.basePrice)}
+                                  </span>
+                                </span>
                               </div>
                               <span className="text-nordic-text/75 font-light text-2xs block mt-0.5">
                                 10 fotografija u albumu kao trajna uspomena
@@ -922,10 +981,25 @@ export default function App() {
                           onChange={(e) => setPlayHours(parseInt(e.target.value))}
                           className="w-full accent-edu-gold cursor-pointer bg-nordic-border rounded-lg h-2"
                         />
-                        <div className="flex justify-between text-3xs text-nordic-text mt-1.5 font-semibold">
-                          <span>1 sat (7 €)</span>
-                          <span>2 sata (13 €)</span>
-                          <span>3 sata (19 €)</span>
+                        <div className="grid grid-cols-3 gap-2 text-3xs text-nordic-text mt-2 font-semibold">
+                          <div>
+                            <span className="block">1 sat ({playChildren === 1 ? PRICES.freeplay1c1h.price : PRICES.freeplay2c1h.price} €)</span>
+                            <span className="anchor-price block text-[0.85em] opacity-75 font-normal">
+                              {formatAnchorPrice(playChildren === 1 ? PRICES.freeplay1c1h.basePrice : PRICES.freeplay2c1h.basePrice)}
+                            </span>
+                          </div>
+                          <div className="text-center">
+                            <span className="block">2 sata ({playChildren === 1 ? PRICES.freeplay1c2h.price : PRICES.freeplay2c2h.price} €)</span>
+                            <span className="anchor-price block text-[0.85em] opacity-75 font-normal">
+                              {formatAnchorPrice(playChildren === 1 ? PRICES.freeplay1c2h.basePrice : PRICES.freeplay2c2h.basePrice)}
+                            </span>
+                          </div>
+                          <div className="text-right">
+                            <span className="block">3 sata ({playChildren === 1 ? PRICES.freeplay1c3h.price : PRICES.freeplay2c3h.price} €)</span>
+                            <span className="anchor-price block text-[0.85em] opacity-75 font-normal">
+                              {formatAnchorPrice(playChildren === 1 ? PRICES.freeplay1c3h.basePrice : PRICES.freeplay2c3h.basePrice)}
+                            </span>
+                          </div>
                         </div>
                       </div>
 
@@ -991,7 +1065,10 @@ export default function App() {
                             }`}
                           >
                             <span className="block text-3xs uppercase tracking-wider opacity-85">Pojedinačna radionica</span>
-                            <span className="text-base font-black">25 €</span>
+                            <span className="text-base font-black">{PRICES.workshopIlseSingle.price} €</span>
+                            <span className="anchor-price block text-[0.78em] opacity-75 font-normal mt-0.5">
+                              {formatAnchorPrice(PRICES.workshopIlseSingle.basePrice)}
+                            </span>
                           </button>
 
                           <button
@@ -1008,7 +1085,10 @@ export default function App() {
                             }`}
                           >
                             <span className="block text-3xs uppercase tracking-wider opacity-85">Mjesečni paket (4x radionice)</span>
-                            <span className="text-base font-black">90 €</span>
+                            <span className="text-base font-black">{PRICES.workshopIlseMonthly.price} €</span>
+                            <span className="anchor-price block text-[0.78em] opacity-75 font-normal mt-0.5">
+                              {formatAnchorPrice(PRICES.workshopIlseMonthly.basePrice)}
+                            </span>
                           </button>
                         </div>
 
@@ -1079,7 +1159,10 @@ export default function App() {
                             }`}
                           >
                             <span className="block text-3xs uppercase tracking-wider opacity-85">Pojedinačna radionica</span>
-                            <span className="text-base font-black">20 €</span>
+                            <span className="text-base font-black">{PRICES.workshopLuizeSingle.price} €</span>
+                            <span className="anchor-price block text-[0.78em] opacity-75 font-normal mt-0.5">
+                              {formatAnchorPrice(PRICES.workshopLuizeSingle.basePrice)}
+                            </span>
                           </button>
 
                           <button
@@ -1096,7 +1179,10 @@ export default function App() {
                             }`}
                           >
                             <span className="block text-3xs uppercase tracking-wider opacity-85">Mjesečni paket</span>
-                            <span className="text-base font-black">70 €</span>
+                            <span className="text-base font-black">{PRICES.workshopLuizeMonthly.price} €</span>
+                            <span className="anchor-price block text-[0.78em] opacity-75 font-normal mt-0.5">
+                              {formatAnchorPrice(PRICES.workshopLuizeMonthly.basePrice)}
+                            </span>
                           </button>
                         </div>
                       </div>
@@ -1249,7 +1335,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                 SAVJETI
               </span>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-nordic-heading">
-                Korisni savjeti za roditelje
+                Savjeti za roditelje
               </h2>
               <p className="mt-4 text-base sm:text-lg text-nordic-text font-light leading-relaxed">
                 Stručni uvidi, ideje za razvojnu igru i podrška mirnijem roditeljstvu.
@@ -1376,10 +1462,11 @@ usvojenih vještina kroz igru koja privlači dijete.
 
           <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-edu-cream/40 text-xs font-light gap-4">
             <p>&copy; {new Date().getFullYear()} EduPlay Pula. Sva prava pridržana.</p>
-            <div className="flex space-x-6">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               <a href="#" className="hover:text-edu-cream transition-colors">Opći uvjeti</a>
               <a href="/kucni-red.html" className="hover:text-edu-cream transition-colors">Kućni red</a>
               <a href="/cesta-pitanja.html" className="hover:text-edu-cream transition-colors">Česta pitanja</a>
+              <a href="/cjenik.html" className="hover:text-edu-cream transition-colors">Cjenik</a>
               <a href="#" className="hover:text-edu-cream transition-colors">Politika privatnosti</a>
               <a href="#" className="hover:text-edu-cream transition-colors font-semibold text-edu-gold">HR-HR</a>
             </div>
