@@ -1221,7 +1221,6 @@ export default function App() {
                     <div className="border-t border-nordic-border/60 pt-4 space-y-2 text-left text-2xs text-nordic-text font-light">
                       <div className="flex items-center"><Check size={12} className="text-edu-sage mr-2 shrink-0" /> Garancija ugodne temperature</div>
                       <div className="flex items-center"><Check size={12} className="text-edu-sage mr-2 shrink-0" /> Bez prenatrpanosti i vikanja</div>
-                      <div className="flex items-center"><Check size={12} className="text-edu-sage mr-2 shrink-0" /> Zdrava kava / čaj za pratnju</div>
                     </div>
                   </div>
 
@@ -1418,7 +1417,7 @@ usvojenih vještina kroz igru koja privlači dijete.
               <ul className="space-y-3 text-edu-cream/75 text-sm font-light">
                 <li className="flex justify-between items-center gap-2"><span>Ponedjeljak - Nedjelja</span> <span className="font-semibold text-edu-gold whitespace-nowrap">09-13, 16-20</span></li>
                 <li className="pt-2 text-3xs text-edu-cream/50 italic leading-snug">
-                  *Dolaske je preporučljivo najaviti u aplikaciji radi zadržavanja ugodne atmosfere.
+                  *Dolaske je preporučljivo najaviti radi zadržavanja ugodne atmosfere.
                 </li>
               </ul>
             </div>
