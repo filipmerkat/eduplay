@@ -89,7 +89,7 @@ const faqs = [
 const developmentalToys = [
   {
     id: 'puzzles',
-    name: 'PLAY CITY',
+    name: 'MINI PLAY CITY',
     color: 'bg-edu-terracotta/10 text-edu-terracotta border-edu-terracotta/20',
     milestones: 'Fina motorika, rješavanje prostornih problema, koordinacija oko-ruka.',
     desc: 'kućice izrađene od kvalitetnog drva te obojane pomno odabranim bojama na bazi vode posložene u mali grad gdje djeca mogu biti ono što požele. Kroz simboličku igru i igru uloga djeca se zbližavaju, surađuju te stječu nove vještine.'
@@ -252,7 +252,7 @@ export default function App() {
 
             {/* Desktop Navigation */}
             <nav className="hidden lg:flex space-x-8 items-center">
-              <a href="#toy-guide" className="text-sm font-medium text-nordic-text hover:text-edu-gold transition-colors">Razvojne Igračke</a>
+              <a href="#toy-guide" className="text-sm font-medium text-nordic-text hover:text-edu-gold transition-colors">Eduplay igračke</a>
               <a href="#services" className="text-sm font-medium text-nordic-text hover:text-edu-gold transition-colors">Usluge</a>
               <a href="#contact" className="text-sm font-medium text-nordic-text hover:text-edu-gold transition-colors">Kontakt</a>
               <a href="/kucni-red.html" className="text-sm font-medium text-nordic-text hover:text-edu-gold transition-colors">Kućni red</a>
@@ -272,7 +272,7 @@ export default function App() {
                 href="/rodjendani.html"
                 className="bg-edu-gold hover:bg-edu-gold/90 text-edu-cream px-6 py-2.5 rounded-full text-sm font-semibold transition-all shadow-sm hover:shadow-md active:scale-95 cursor-pointer hover:-translate-y-0.5"
               >
-                Tematski Rođendani
+                Tematski rođendani
               </a>
             </div>
 
@@ -305,7 +305,7 @@ export default function App() {
               className="lg:hidden bg-nordic-bg border-b border-nordic-border absolute w-full overflow-hidden"
             >
               <div className="px-4 pt-2 pb-6 space-y-2 flex flex-col">
-                <a href="#toy-guide" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-nordic-text hover:bg-nordic-border">Igračke</a>
+                <a href="#toy-guide" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-nordic-text hover:bg-nordic-border">Eduplay igračke</a>
                 <a href="#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-nordic-text hover:bg-nordic-border">Usluge</a>
                 <a href="#contact" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-nordic-text hover:bg-nordic-border">Kontakt</a>
                 <a href="/kucni-red.html" onClick={() => setIsMobileMenuOpen(false)} className="block px-3 py-2 rounded-md text-base font-medium text-nordic-text hover:bg-nordic-border">Kućni red</a>
@@ -315,7 +315,7 @@ export default function App() {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="mt-4 block w-full bg-edu-gold text-edu-cream px-5 py-3 rounded-full text-base font-medium text-center cursor-pointer"
                 >
-                  Tematski Rođendani
+                  Tematski rođendani
                 </a>
               </div>
             </motion.div>
@@ -528,7 +528,7 @@ export default function App() {
                   Razvojni potencijal igračaka
                 </h2>
                 <p className="text-nordic-text font-light leading-relaxed mb-8">
-                  Nijedan predmet u EduPlayu nije odabran slučajno. Kliknite na neku od naših temeljnih razvojnih igračaka i saznajte koje milestone korake vaše dijete postiže dok se njome igra.
+                  Nijedan predmet u EduPlayu nije odabran slučajno. Kliknite na neku od naših temeljnih razvojnih igračaka i saznajte koje miljokaze vaše dijete postiže dok se njome igra.
                 </p>
 
                 {/* Vertical Tabs */}
@@ -572,7 +572,7 @@ export default function App() {
                         <p className="text-nordic-text leading-relaxed font-light">{toy.desc}</p>
                         
                         <div className="p-5 rounded-2xl border bg-nordic-bg space-y-2">
-                          <span className="text-xs font-extrabold uppercase tracking-wide text-edu-charcoal block">Mjerljivi razvojni koraci (Milestone):</span>
+                          <span className="text-xs font-extrabold uppercase tracking-wide text-edu-charcoal block">Mjerljivi razvojni koraci (Miljokaz):</span>
                           <p className="text-sm font-medium text-nordic-heading leading-relaxed">{toy.milestones}</p>
                         </div>
                       </motion.div>
@@ -614,7 +614,7 @@ export default function App() {
                     <div className="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-edu-cream text-xs font-extrabold uppercase mb-6">
                       Eduplay rođendani
                     </div>
-                    <h3 className="text-2xl font-bold mb-4">Tematski Rođendani</h3>
+                    <h3 className="text-2xl font-bold mb-4">Tematski rođendani</h3>
                     <p className="text-edu-cream/80 text-sm font-light leading-relaxed mb-6">
                       Estetski predivne i mirne proslave prilagođene interesima vašeg slavljenika.
                     </p>
@@ -645,17 +645,13 @@ export default function App() {
                     Najpopularnije
                   </div>
                   <div>
-                    <div className="inline-block px-3.5 py-1.5 rounded-full bg-white/10 text-edu-cream text-xs font-extrabold uppercase mb-6">
-                      Prvi dolazak probno
-                    </div>
                     <h3 className="text-2xl font-bold mb-4">Slobodna igra</h3>
                     <p className="text-edu-cream/80 text-sm font-light leading-relaxed mb-6">
                       Slobodna igra (uz roditelje ili pod nadzorom)
                     </p>
                     <ul className="space-y-3 mb-8 text-sm text-edu-cream/90 font-light">
                       <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> 1 sat: {PRICES.freeplay1c1h.price} € · 2 sata: {PRICES.freeplay1c2h.price} € · 3 sata: {PRICES.freeplay1c3h.price} €</li>
-                      <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> Mini play city za role-play</li>
-                      <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> Umirujući šator za smirenje</li>
+                      <li className="flex items-center"><Check size={14} className="text-edu-cream mr-2 shrink-0" /> Mini play city – igra uloga</li>
                       <li className="flex items-start"><Check size={14} className="text-edu-cream mr-2 shrink-0 mt-1" /> <span>kutak kreativne igre uključuje glazbeni dio i umjetnički dio</span></li>
                     </ul>
                   </div>
@@ -938,7 +934,7 @@ export default function App() {
                             />
                             <div className="text-xs flex-1">
                               <div className="flex justify-between items-baseline flex-wrap gap-1">
-                                <span className="font-semibold text-nordic-heading">La Dolce Vita torta</span>
+                                <span className="font-semibold text-nordic-heading">La Dolce Vita torta di V</span>
                                 <span className="text-2xs font-bold uppercase tracking-wider text-edu-terracotta bg-edu-terracotta/15 px-2.5 py-0.5 rounded-md">Po dogovoru</span>
                               </div>
                               <span className="text-nordic-text/75 font-light text-2xs block mt-0.5">
@@ -1202,7 +1198,7 @@ export default function App() {
                         <span className="text-3xs text-edu-terracotta font-bold block mt-1.5">+ dekoracija po dogovoru</span>
                       )}
                       {addonTorta && calcService === 'rođendani' && (
-                        <span className="text-3xs text-edu-terracotta font-bold block mt-1.5">+ La Dolce Vita custom torta po dogovoru</span>
+                        <span className="text-3xs text-edu-terracotta font-bold block mt-1.5">+ La Dolce Vita torta di V po dogovoru</span>
                       )}
                       {calcService === 'radionice' && (
                         <div className="mt-2.5 px-3 py-1.5 rounded-xl bg-edu-gold/15 text-nordic-heading text-2xs font-bold leading-tight">
@@ -1326,63 +1322,65 @@ usvojenih vještina kroz igru koja privlači dijete.
           </div>
         </section>
 
-        {/* BLOG / SAVJETI SECTION */}
-        <section id="blog" className="py-24 bg-nordic-bg relative border-t border-nordic-border/50">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="text-edu-gold font-bold text-sm uppercase tracking-widest block mb-3">
-                SAVJETI
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-nordic-heading">
-                Savjeti za roditelje
-              </h2>
-              <p className="mt-4 text-base sm:text-lg text-nordic-text font-light leading-relaxed">
-                Stručni uvidi, ideje za razvojnu igru i podrška mirnijem roditeljstvu.
-              </p>
-            </div>
+        {/* BLOG / SAVJETI SECTION - SKRIVENO */}
+        {false && (
+          <section id="blog" className="py-24 bg-nordic-bg relative border-t border-nordic-border/50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center max-w-3xl mx-auto mb-16">
+                <span className="text-edu-gold font-bold text-sm uppercase tracking-widest block mb-3">
+                  SAVJETI
+                </span>
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-nordic-heading">
+                  Savjeti za roditelje
+                </h2>
+                <p className="mt-4 text-base sm:text-lg text-nordic-text font-light leading-relaxed">
+                  Stručni uvidi, ideje za razvojnu igru i podrška mirnijem roditeljstvu.
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {blogPosts.map((post) => (
-                <article 
-                  key={post.id}
-                  className="bg-nordic-card rounded-[2rem] border border-nordic-border overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="aspect-16/10 overflow-hidden relative">
-                      <img 
-                        src={post.image} 
-                        alt={post.title} 
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                      />
-                      <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-2xs font-bold uppercase tracking-wider border shadow-2xs backdrop-blur-xs ${post.categoryColor}`}>
-                        {post.category}
-                      </span>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {blogPosts.map((post) => (
+                  <article 
+                    key={post.id}
+                    className="bg-nordic-card rounded-[2rem] border border-nordic-border overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+                  >
+                    <div>
+                      <div className="aspect-16/10 overflow-hidden relative">
+                        <img 
+                          src={post.image} 
+                          alt={post.title} 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                        />
+                        <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-2xs font-bold uppercase tracking-wider border shadow-2xs backdrop-blur-xs ${post.categoryColor}`}>
+                          {post.category}
+                        </span>
+                      </div>
+                      <div className="p-6 sm:p-7">
+                        <span className="text-2xs text-nordic-text/70 block mb-2 font-medium">
+                          {post.date}
+                        </span>
+                        <h3 className="text-xl font-bold text-nordic-heading group-hover:text-edu-gold transition-colors mb-3 leading-snug">
+                          {post.title}
+                        </h3>
+                        <p className="text-sm text-nordic-text font-light leading-relaxed line-clamp-3">
+                          {post.excerpt}
+                        </p>
+                      </div>
                     </div>
-                    <div className="p-6 sm:p-7">
-                      <span className="text-2xs text-nordic-text/70 block mb-2 font-medium">
-                        {post.date}
-                      </span>
-                      <h3 className="text-xl font-bold text-nordic-heading group-hover:text-edu-gold transition-colors mb-3 leading-snug">
-                        {post.title}
-                      </h3>
-                      <p className="text-sm text-nordic-text font-light leading-relaxed line-clamp-3">
-                        {post.excerpt}
-                      </p>
+                    <div className="p-6 sm:p-7 pt-0">
+                      <Link 
+                        to={`/blog/${post.id}`} 
+                        className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-edu-gold hover:text-edu-gold/80 transition-colors group-hover:translate-x-1 duration-200"
+                      >
+                        Pročitaj više →
+                      </Link>
                     </div>
-                  </div>
-                  <div className="p-6 sm:p-7 pt-0">
-                    <Link 
-                      to={`/blog/${post.id}`} 
-                      className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-edu-gold hover:text-edu-gold/80 transition-colors group-hover:translate-x-1 duration-200"
-                    >
-                      Pročitaj više →
-                    </Link>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
       </main>
 
