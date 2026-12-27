@@ -1,8 +1,7 @@
 import {StrictMode, useEffect} from 'react';
 import {createRoot} from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import App from './App.tsx';
-import BlogPage from './pages/BlogPage.tsx';
 import './index.css';
 
 function RodjendaniRedirect() {
@@ -26,7 +25,7 @@ createRoot(document.getElementById('root')!).render(
         <Route path="/" element={<App />} />
         <Route path="/rodjendani" element={<RodjendaniRedirect />} />
         <Route path="/cjenik" element={<CjenikRedirect />} />
-        <Route path="/blog/:id" element={<BlogPage />} />
+        <Route path="/blog/*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,
