@@ -1,22 +1,8 @@
 <!DOCTYPE html>
 <html lang="hr">
 <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-M6GWX9WZ');</script>
-    <!-- End Google Tag Manager -->
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6345RPETEL"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-6345RPETEL');
-    </script>
+    <!-- Privola za kolačiće: učitava Google Analytics i Tag Manager tek nakon pristanka -->
+    <script src="/cookie-consent.js" defer></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dječji Rođendani | EduPlay Pula</title>
@@ -85,11 +71,6 @@
     </style>
 </head>
 <body class="bg-edu-cream text-edu-charcoal font-sans antialiased selection:bg-edu-terracotta selection:text-white pb-16 md:pb-0">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M6GWX9WZ"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
-
     <!-- Scroll Progress Indicator -->
     <div class="fixed top-0 left-0 h-1 bg-edu-terracotta transition-all duration-150 ease-out z-50 pointer-events-none" id="scroll-progress" style="width: 0%;"></div>
 
@@ -1257,11 +1238,12 @@
           <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-edu-cream/40 text-xs font-light gap-4">
             <p>&copy; 2026 EduPlay Pula. Sva prava pridržana.</p>
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <a href="#" class="hover:text-edu-cream transition-colors">Opći uvjeti</a>
+              <a href="/opci-uvjeti.html" class="hover:text-edu-cream transition-colors">Opći uvjeti</a>
               <a href="/kucni-red.html" class="hover:text-edu-cream transition-colors">Kućni red</a>
               <a href="/cesta-pitanja.html" class="hover:text-edu-cream transition-colors">Česta pitanja</a>
               <a href="/cjenik.html" class="hover:text-edu-cream transition-colors">Cjenik</a>
-              <a href="#" class="hover:text-edu-cream transition-colors">Politika privatnosti</a>
+              <a href="/politika-privatnosti.html" class="hover:text-edu-cream transition-colors">Politika privatnosti</a>
+              <button type="button" data-cookie-settings class="hover:text-edu-cream transition-colors">Postavke kolačića</button>
               <a href="#" class="hover:text-edu-cream transition-colors font-semibold text-edu-gold">HR-HR</a>
             </div>
           </div>

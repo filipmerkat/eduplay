@@ -1460,11 +1460,12 @@ usvojenih vještina kroz igru koja privlači dijete.
           <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-edu-cream/40 text-xs font-light gap-4">
             <p>&copy; {new Date().getFullYear()} EduPlay Pula. Sva prava pridržana.</p>
             <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-              <a href="#" className="hover:text-edu-cream transition-colors">Opći uvjeti</a>
+              <a href="/opci-uvjeti.html" className="hover:text-edu-cream transition-colors">Opći uvjeti</a>
               <a href="/kucni-red.html" className="hover:text-edu-cream transition-colors">Kućni red</a>
               <a href="/cesta-pitanja.html" className="hover:text-edu-cream transition-colors">Česta pitanja</a>
               <a href="/cjenik.html" className="hover:text-edu-cream transition-colors">Cjenik</a>
-              <a href="#" className="hover:text-edu-cream transition-colors">Politika privatnosti</a>
+              <a href="/politika-privatnosti.html" className="hover:text-edu-cream transition-colors">Politika privatnosti</a>
+              <button type="button" data-cookie-settings className="hover:text-edu-cream transition-colors cursor-pointer">Postavke kolačića</button>
               <a href="#" className="hover:text-edu-cream transition-colors font-semibold text-edu-gold">HR-HR</a>
             </div>
           </div>
