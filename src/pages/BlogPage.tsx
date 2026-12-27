@@ -101,6 +101,11 @@ export default function BlogPage() {
           </Link>
         </div>
 
+        <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-nordic-text">
+          <a href="/politika-privatnosti.html" className="hover:text-edu-gold transition-colors">Politika privatnosti</a>
+          <button type="button" data-cookie-settings className="hover:text-edu-gold transition-colors cursor-pointer">Postavke kolačića</button>
+        </div>
+
       </div>
     </div>
   );
