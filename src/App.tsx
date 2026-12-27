@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Link } from 'react-router-dom';
-import { blogPosts } from './data/blogs';
 import { PRICES, ANCHOR_DATE, formatEurDecimal, formatAnchorPrice } from './data/prices';
 import { Menu, X, Puzzle, Coffee, HeartHandshake, ArrowRight, Instagram, Facebook, Mail, MapPin, Phone, Quote, ChevronLeft, ChevronRight, Moon, Sun, Calculator, Check, Sparkles, HelpCircle, Gift, BookOpen, Clock, Download } from 'lucide-react';
 
@@ -1321,66 +1320,6 @@ usvojenih vještina kroz igru koja privlači dijete.
           </div>
           </div>
         </section>
-
-        {/* BLOG / SAVJETI SECTION - SKRIVENO */}
-        {false && (
-          <section id="blog" className="py-24 bg-nordic-bg relative border-t border-nordic-border/50">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center max-w-3xl mx-auto mb-16">
-                <span className="text-edu-gold font-bold text-sm uppercase tracking-widest block mb-3">
-                  SAVJETI
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-nordic-heading">
-                  Savjeti za roditelje
-                </h2>
-                <p className="mt-4 text-base sm:text-lg text-nordic-text font-light leading-relaxed">
-                  Stručni uvidi, ideje za razvojnu igru i podrška mirnijem roditeljstvu.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                {blogPosts.map((post) => (
-                  <article 
-                    key={post.id}
-                    className="bg-nordic-card rounded-[2rem] border border-nordic-border overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
-                  >
-                    <div>
-                      <div className="aspect-16/10 overflow-hidden relative">
-                        <img 
-                          src={post.image} 
-                          alt={post.title} 
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                        />
-                        <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-2xs font-bold uppercase tracking-wider border shadow-2xs backdrop-blur-xs ${post.categoryColor}`}>
-                          {post.category}
-                        </span>
-                      </div>
-                      <div className="p-6 sm:p-7">
-                        <span className="text-2xs text-nordic-text/70 block mb-2 font-medium">
-                          {post.date}
-                        </span>
-                        <h3 className="text-xl font-bold text-nordic-heading group-hover:text-edu-gold transition-colors mb-3 leading-snug">
-                          {post.title}
-                        </h3>
-                        <p className="text-sm text-nordic-text font-light leading-relaxed line-clamp-3">
-                          {post.excerpt}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="p-6 sm:p-7 pt-0">
-                      <Link 
-                        to={`/blog/${post.id}`} 
-                        className="inline-flex items-center text-xs font-bold uppercase tracking-wider text-edu-gold hover:text-edu-gold/80 transition-colors group-hover:translate-x-1 duration-200"
-                      >
-                        Pročitaj više →
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
 
       </main>
 
