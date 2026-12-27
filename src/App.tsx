@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { blogPosts } from './data/blogs';
 import { PRICES, ANCHOR_DATE, formatEurDecimal, formatAnchorPrice } from './data/prices';
+import { sendEnquiry } from './lib/enquiry';
 import { Menu, X, Puzzle, Coffee, HeartHandshake, ArrowRight, Instagram, Facebook, Mail, MapPin, Phone, Quote, ChevronLeft, ChevronRight, Moon, Sun, Calculator, Check, Sparkles, HelpCircle, Gift, BookOpen, Clock, Download } from 'lucide-react';
 
 // Brand colors and layout alignment constants
@@ -138,6 +139,7 @@ export default function App() {
     return () => clearInterval(timer);
   }, []);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [enquiryStatus, setEnquiryStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [activeToyTab, setActiveToyTab] = useState('puzzles');
   const [faqOpenIndex, setFaqOpenIndex] = useState<number | null>(0);
@@ -165,6 +167,41 @@ export default function App() {
       const { clientWidth } = servicesScrollRef.current;
       const scrollAmount = direction === 'left' ? -clientWidth : clientWidth;
       servicesScrollRef.current.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+    }
+  };
+
+  const openEnquiryModal = () => {
+    setEnquiryStatus('idle');
+    setIsModalOpen(true);
+  };
+
+  // Stays open while sending, so the visitor always sees whether the enquiry was delivered
+  const closeEnquiryModal = () => {
+    if (enquiryStatus !== 'sending') setIsModalOpen(false);
+  };
+
+  const handleEnquirySubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const text = (name: string) => String(data.get(name) ?? '').trim();
+    const optionLabel = (name: string) =>
+      (form.elements.namedItem(name) as HTMLSelectElement).selectedOptions[0].text;
+
+    setEnquiryStatus('sending');
+    try {
+      await sendEnquiry({
+        name: text('name'),
+        email: text('email'),
+        phone: text('phone'),
+        service: optionLabel('service'),
+        date: text('date'),
+        childAge: optionLabel('childAge'),
+      });
+      setEnquiryStatus('sent');
+    } catch (error) {
+      console.error(error);
+      setEnquiryStatus('error');
     }
   };
 
@@ -1221,7 +1258,7 @@ export default function App() {
                   </div>
 
                   <button
-                    onClick={() => { setIsModalOpen(true); }}
+                    onClick={openEnquiryModal}
                     className="mt-8 w-full bg-edu-gold text-edu-cream font-bold py-3.5 rounded-2xl flex items-center justify-center space-x-2 hover:bg-edu-gold/90 transition-all shadow-md active:scale-95 cursor-pointer"
                   >
                     <span>Zatraži slobodan termin</span>
@@ -1481,7 +1518,7 @@ usvojenih vještina kroz igru koja privlači dijete.
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="absolute inset-0 bg-black/70 backdrop-blur-sm" 
-              onClick={() => setIsModalOpen(false)}
+              onClick={closeEnquiryModal}
             />
             
             {/* Modal Body */}
@@ -1492,7 +1529,7 @@ usvojenih vještina kroz igru koja privlači dijete.
               className="bg-nordic-card relative z-10 w-full max-w-xl rounded-[2.5rem] p-8 md:p-10 shadow-2xl overflow-y-auto max-h-[90vh] text-left border border-nordic-border"
             >
               <button 
-                onClick={() => setIsModalOpen(false)}
+                onClick={closeEnquiryModal}
                 className="absolute top-6 right-6 text-nordic-text hover:text-nordic-heading transition-colors p-2 rounded-full hover:bg-nordic-bg/50 cursor-pointer"
                 aria-label="Close"
               >
@@ -1505,13 +1542,25 @@ usvojenih vještina kroz igru koja privlači dijete.
                 <p className="text-sm text-nordic-text font-light mt-1">Pošaljite neobvezujući upit, a teta Tea će vas kontaktirati radi potvrde termina unutar 2 sata.</p>
               </div>
 
+              {enquiryStatus === 'sent' ? (
+                <div role="status" className="text-center py-6">
+                  <span className="w-14 h-14 rounded-full bg-edu-sage/20 flex items-center justify-center mx-auto mb-4">
+                    <Check size={28} className="text-edu-sage" />
+                  </span>
+                  <h4 className="text-xl font-bold text-nordic-heading">Upit uspješno poslan!</h4>
+                  <p className="text-sm text-nordic-text font-light mt-2">Teta Tea će Vam se javiti povratno u najkraćem roku na Vašu e-mail adresu.</p>
+                  <button
+                    type="button"
+                    onClick={closeEnquiryModal}
+                    className="mt-6 bg-edu-gold text-edu-cream font-bold px-8 py-3 rounded-2xl hover:bg-edu-gold/90 transition-all shadow-md active:scale-95 cursor-pointer text-sm"
+                  >
+                    Zatvori
+                  </button>
+                </div>
+              ) : (
               <form 
                 className="space-y-5" 
-                onSubmit={(e) => { 
-                  e.preventDefault(); 
-                  alert('Upit uspješno poslan! Teta Tea će Vam se javiti povratno u najkraćem roku na Vašu e-mail adresu.'); 
-                  setIsModalOpen(false); 
-                }}
+                onSubmit={handleEnquirySubmit}
               >
                 
                 {/* Name */}
@@ -1522,6 +1571,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                   <input 
                     type="text" 
                     id="bookName" 
+                    name="name"
                     required 
                     className="w-full px-4 py-3 rounded-xl border border-nordic-border bg-nordic-bg focus:outline-none focus:ring-1 focus:ring-edu-gold focus:border-edu-gold text-sm text-nordic-text font-light placeholder:text-nordic-text/40 transition-all" 
                     placeholder="npr. Maja Horvat" 
@@ -1537,6 +1587,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                     <input 
                       type="email" 
                       id="bookEmail" 
+                      name="email"
                       required 
                       className="w-full px-4 py-3 rounded-xl border border-nordic-border bg-nordic-bg focus:outline-none focus:ring-1 focus:ring-edu-gold focus:border-edu-gold text-sm text-nordic-text font-light transition-all" 
                       placeholder="adresa@mail.com" 
@@ -1549,6 +1600,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                     <input 
                       type="tel" 
                       id="bookPhone" 
+                      name="phone"
                       required 
                       className="w-full px-4 py-3 rounded-xl border border-nordic-border bg-nordic-bg focus:outline-none focus:ring-1 focus:ring-edu-gold focus:border-edu-gold text-sm text-nordic-text font-light transition-all" 
                       placeholder="095 845 7648" 
@@ -1563,6 +1615,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                   </label>
                   <select 
                     id="bookService" 
+                    name="service"
                     required 
                     className="w-full px-4 py-3 rounded-xl border border-nordic-border bg-nordic-bg text-sm text-nordic-text focus:outline-none focus:ring-1 focus:ring-edu-gold"
                   >
@@ -1582,6 +1635,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                     <input 
                       type="date" 
                       id="bookDate" 
+                      name="date"
                       required 
                       className="w-full px-4 py-3 rounded-xl border border-nordic-border bg-nordic-bg text-sm text-nordic-text focus:outline-none focus:ring-1 focus:ring-edu-gold focus:border-edu-gold font-light transition-all" 
                     />
@@ -1592,6 +1646,7 @@ usvojenih vještina kroz igru koja privlači dijete.
                     </label>
                     <select 
                       id="bookAge" 
+                      name="childAge"
                       required 
                       className="w-full px-4 py-3 rounded-xl border border-nordic-border bg-nordic-bg text-sm text-nordic-text focus:outline-none focus:ring-1 focus:ring-edu-gold"
                     >
@@ -1608,15 +1663,26 @@ usvojenih vještina kroz igru koja privlači dijete.
                   *Podnošenjem upita slažete se s pohranom osobnih podataka u svrhu rezervacije dječjeg posjeta u igralište. Vaše podatke čuvamo sukladno GDPR smjernicama EduPlay Pula.
                 </span>
 
+                {enquiryStatus === 'error' && (
+                  <div role="alert" className="rounded-xl border border-red-300 bg-red-50 text-red-800 px-4 py-3 text-sm leading-relaxed">
+                    <strong className="font-bold">Nismo uspjeli potvrditi slanje upita.</strong>{' '}
+                    Vaši podaci su i dalje u obrascu pa možete pokušati ponovno. Možete nas i nazvati na{' '}
+                    <a href="tel:+385958457648" className="font-bold underline">095 845 7648</a> ili pisati na{' '}
+                    <a href="mailto:info@eduplay-pula.hr" className="font-bold underline">info@eduplay-pula.hr</a>.
+                  </div>
+                )}
+
                 <div className="pt-4">
                   <button 
                     type="submit" 
-                    className="w-full bg-edu-charcoal dark:bg-edu-cream text-edu-cream dark:text-edu-charcoal font-bold py-4 rounded-2xl transition-all shadow-md hover:shadow-xl hover:opacity-90 active:scale-[0.98] cursor-pointer text-center text-sm"
+                    disabled={enquiryStatus === 'sending'}
+                    className="w-full disabled:opacity-60 disabled:cursor-wait bg-edu-charcoal dark:bg-edu-cream text-edu-cream dark:text-edu-charcoal font-bold py-4 rounded-2xl transition-all shadow-md hover:shadow-xl hover:opacity-90 active:scale-[0.98] cursor-pointer text-center text-sm"
                   >
-                    Uputi rezervacijski zahtjev
+                    {enquiryStatus === 'sending' ? 'Šaljemo upit...' : 'Uputi rezervacijski zahtjev'}
                   </button>
                 </div>
               </form>
+              )}
             </motion.div>
           </div>
         )}
